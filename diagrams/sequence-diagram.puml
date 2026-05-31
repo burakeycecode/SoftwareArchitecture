@@ -1,0 +1,66 @@
+@startuml sequence-diagram
+title Yemek Sipariş Sistemi - Sequence Diagram
+
+actor Customer
+participant "Browser" as Browser
+participant "Jetty Server" as Server
+participant "MenuServlet" as MenuServlet
+participant "RestaurantServlet" as RestaurantServlet
+participant "OrderServlet" as OrderServlet
+participant "GetOrdersServlet" as GetOrdersServlet
+participant "DeliverOrderServlet" as DeliverOrderServlet
+participant "JSON File\n(restaurant-menu.json)" as MenuData
+participant "JSON File\n(order.json)" as OrderData
+
+== Menü Görüntüleme ==
+Customer -> Browser: Menüye eriş
+Browser -> Server: GET /api/menu
+Server -> MenuServlet: doGet()
+MenuServlet -> MenuData: JSON okuma
+MenuServlet --> MenuData: menü verileri
+MenuServlet --> Server: JSON response
+Server --> Browser: Menü listesi
+Browser --> Customer: Menü gösterimi
+
+== Restaurant Listesi Görüntüleme ==
+Customer -> Browser: Restaurant ara
+Browser -> Server: GET /api/restaurants?category=pizza
+Server -> RestaurantServlet: doGet()
+RestaurantServlet -> MenuData: JSON okuma
+RestaurantServlet --> MenuData: restoran verileri
+RestaurantServlet --> Server: JSON response
+Server --> Browser: Restaurant listesi
+Browser --> Customer: Restoran gösterimi
+
+== Sipariş Oluşturma ==
+Customer -> Browser: Sipariş ver
+Browser -> Server: POST /api/order
+Server -> OrderServlet: doPost(orderData)
+OrderServlet -> OrderData: JSON okuma
+OrderServlet -> OrderData: Sipariş ekleme
+OrderServlet --> OrderData: yazma
+OrderServlet --> Server: success:true
+Server --> Browser: Sipariş onayı
+Browser --> Customer: Sipariş başarılı
+
+== Siparişleri Görüntüleme ==
+Customer -> Browser: Siparişleri kontrol et
+Browser -> Server: GET /api/orders
+Server -> GetOrdersServlet: doGet()
+GetOrdersServlet -> OrderData: JSON okuma
+GetOrdersServlet --> OrderData: sipariş verileri
+GetOrdersServlet --> Server: JSON response
+Server --> Browser: Sipariş listesi
+Browser --> Customer: Siparişleri göster
+
+== Sipariş Teslim Etme ==
+Customer -> Browser: Teslim işaretle
+Browser -> Server: POST /api/order/deliver
+Server -> DeliverOrderServlet: doPost(orderId)
+DeliverOrderServlet -> OrderData: JSON okuma
+DeliverOrderServlet -> OrderData: Sipariş güncelleme
+DeliverOrderServlet --> OrderData: yazma
+DeliverOrderServlet --> Server: success:true
+Server --> Browser: Teslim onayı
+Browser --> Customer: Teslim durumu güncellendi
+@enduml

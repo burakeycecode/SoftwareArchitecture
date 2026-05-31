@@ -1,0 +1,97 @@
+@startuml class-diagram
+title Yemek Sipariş Sistemi - Class Diagram
+
+' Entity/Model classes
+class Restaurant {
+  - name: String
+  - category: String
+  - items: List<MenuItem>
+  + getNames(): Set<String>
+  + getByCategory(category: String): List<String>
+}
+
+class MenuItem {
+  - id: int
+  - name: String
+  - description: String
+  - price: double
+}
+
+class Order {
+  - orderId: String
+  - restaurant: String
+  - item: String
+  - quantity: int
+  - customerName: String
+  - customerPhone: String
+  - address: String
+  - orderStatus: String
+  - orderShippedDate: String
+  + placeOrder(): void
+  + markAsDelivered(): void
+}
+
+' Servlet classes
+class Main {
+  + main(args: String[]): void
+}
+
+class MenuServlet {
+  - gson: Gson
+  - menuData: Map<String, Map<String, Object>>
+  + doGet(req: HttpServletRequest, resp: HttpServletResponse): void
+}
+
+class RestaurantServlet {
+  - gson: Gson
+  - menuData: Map<String, Map<String, Object>>
+  + doGet(req: HttpServletRequest, resp: HttpServletResponse): void
+}
+
+class OrderServlet {
+  - gson: Gson
+  - ORDER_FILE: String
+  + doGet(req: HttpServletRequest, resp: HttpServletResponse): void
+  + doPost(req: HttpServletRequest, resp: HttpServletResponse): void
+  - readOrders(): List<Map<String, Object>>
+  - writeOrders(orders: List<Map<String, Object>>): void
+}
+
+class GetOrdersServlet {
+  - gson: Gson
+  - ORDER_FILE: String
+  + doGet(req: HttpServletRequest, resp: HttpServletResponse): void
+  - readOrders(): List<Map<String, Object>>
+}
+
+class DeliverOrderServlet {
+  - gson: Gson
+  - ORDER_FILE: String
+  + doPost(req: HttpServletRequest, resp: HttpServletResponse): void
+  - readOrders(): List<Map<String, Object>>
+  - writeOrders(orders: List<Map<String, Object>>): void
+}
+
+' HttpServlet inheritance
+MenuServlet --|> HttpServlet
+RestaurantServlet --|> HttpServlet
+OrderServlet --|> HttpServlet
+GetOrdersServlet --|> HttpServlet
+DeliverOrderServlet --|> HttpServlet
+
+' Dependencies
+MenuServlet ..> Restaurant : uses
+RestaurantServlet ..> Restaurant : uses
+OrderServlet ..> Order : uses
+OrderServlet ..> Restaurant : uses
+GetOrdersServlet ..> Order : uses
+DeliverOrderServlet ..> Order : uses
+
+' Data file relationships
+MenuServlet ..> "restaurant-menu.json" : reads
+RestaurantServlet ..> "restaurant-menu.json" : reads
+OrderServlet ..> "order.json" : reads/writes
+GetOrdersServlet ..> "order.json" : reads
+DeliverOrderServlet ..> "order.json" : reads/writes
+
+@enduml

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim Bilgileri</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>YemekSiparişi</h1>
+        <p>İletişim Bilgileri</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h2>İletişim Bilgilerinizi Giriniz</h2>
+        </div>
+      </section>
+
+      <section class="info-section" style="padding: 24px; background: var(--surface); border-radius: 28px; box-shadow: var(--shadow); margin: 0 24px;">
+        <form id="contactForm" action="payment.html" method="GET">
+          <div class="filter-card" style="margin-bottom: 16px;">
+            <label for="fullName">Ad Soyad:</label>
+            <input type="text" id="fullName" name="fullName" maxlength="100" pattern="[^0-9]*" title="Sadece harf ve boşluk karakterleri kullanın" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem;">
+          </div>
+           <div class="filter-card" style="margin-bottom: 16px;">
+             <label for="phone">Telefon:</label>
+             <input type="tel" id="phone" name="phone" maxlength="10" pattern="[0-9]{10}" title="Telefon numarası 10 rakam olmalı" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem;">
+           </div>
+          <div class="filter-card" style="margin-bottom: 16px;">
+            <label for="address">Adres:</label>
+            <input type="text" id="address" name="address" maxlength="250" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem;">
+          </div>
+          <div class="filter-card" style="margin-bottom: 16px;">
+            <label for="city">Şehir:</label>
+            <input type="text" id="city" name="city" maxlength="50" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem;">
+          </div>
+          <div style="text-align: center; margin-top: 24px;">
+            <button type="submit" class="btn btn-primary">İleri</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+     <footer>
+       <p>BAU Projesi</p>
+     </footer>
+   </div>
+   <!-- Error Modal -->
+   <div id="errorModal" class="modal">
+     <div class="modal-content">
+       <p id="errorMessage"></p>
+       <button id="errorCloseBtn">Tamam</button>
+     </div>
+   </div>
+   <style>
+     .modal {
+       display: none;
+       position: fixed;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 100%;
+       background: rgba(0,0,0,0.5);
+       align-items: center;
+       justify-content: center;
+       z-index: 1000;
+     }
+     .modal-content {
+       background: var(--surface);
+       padding: 24px;
+       border-radius: 28px;
+       text-align: center;
+       width: 90%;
+       max-width: 360px;
+       box-shadow: var(--shadow);
+     }
+     .modal-content p {
+       margin: 0 0 16px;
+       font-size: 1rem;
+       color: var(--text);
+     }
+     .modal-content button {
+       background: var(--primary);
+       color: #fff;
+       border: none;
+       padding: 12px 24px;
+       border-radius: 999px;
+       font-size: 1rem;
+       cursor: pointer;
+     }
+   </style>
+   <script>
+     const modal = document.getElementById('errorModal');
+     const modalMessage = document.getElementById('errorMessage');
+     const closeBtn = document.getElementById('errorCloseBtn');
+
+     function showError(message) {
+       modalMessage.textContent = message;
+       modal.style.display = 'flex';
+     }
+
+     function hideError() {
+       modal.style.display = 'none';
+     }
+
+     closeBtn.addEventListener('click', hideError);
+     modal.addEventListener('click', (e) => {
+       if (e.target === modal) hideError();
+     });
+
+      document.getElementById('contactForm').addEventListener('submit', function (e) {
+        const fullName = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const city = document.getElementById('city').value.trim();
+
+        if (!fullName || !phone || !address || !city) {
+          showError('Lütfen tüm alanları doldurunuz.');
+          e.preventDefault();
+          return false;
+        }
+        if (phone.length !== 10) {
+          showError('Telefon numarası 10 rakam olmalıdır.');
+          e.preventDefault();
+          return false;
+        }
+      });
+   </script>
+ </body>
+</html>

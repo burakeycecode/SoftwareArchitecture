@@ -1,0 +1,328 @@
+[
+  {
+    "orderId": "60873",
+    "items": [
+      {
+        "item_name": "Margarita Pizza",
+        "item_quantity": 1.0,
+        "item_calc_price": 65.0
+      }
+    ],
+    "fullName": "burak",
+    "phone": "23424",
+    "address": "dgdgdg",
+    "city": "sfşlkf",
+    "totalAmount": "65",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "cardType": "mastercard",
+    "cardHolder": "skhfkdk",
+    "cardNumber": "1111111111111111",
+    "expiryDate": "2028-01-01",
+    "cvv": "122"
+  },
+  {
+    "orderId": "02192",
+    "items": [
+      {
+        "item_name": "Whopper Menu",
+        "item_quantity": 1.0,
+        "item_calc_price": 95.0
+      },
+      {
+        "item_name": "Big Mac Menu",
+        "item_quantity": 1.0,
+        "item_calc_price": 90.0
+      }
+    ],
+    "fullName": "kerem",
+    "phone": "23424",
+    "address": "dgdfgd",
+    "city": "dggd",
+    "totalAmount": "185",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "cardType": "visa",
+    "cardHolder": "ggdgdg",
+    "cardNumber": "2121212121212121",
+    "expiryDate": "2027-10-10",
+    "cvv": "212"
+  },
+  {
+    "orderId": "42676",
+    "items": [
+      {
+        "item_name": "Margarita Pizza",
+        "item_quantity": 1.0,
+        "item_calc_price": 65.0
+      },
+      {
+        "item_name": "Karışık Pizza",
+        "item_quantity": 1.0,
+        "item_calc_price": 85.0
+      }
+    ],
+    "fullName": "burak",
+    "phone": "23424",
+    "address": "fsfdskfj",
+    "city": "sff",
+    "totalAmount": "150",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "cardType": "mastercard",
+    "cardHolder": "sdff",
+    "cardNumber": "1111111111111111",
+    "expiryDate": "2028-01-01",
+    "cvv": "111"
+  },
+  {
+    "orderId": "14566",
+    "items": [
+      {
+        "item_name": "Spicy Chicken Sandwich",
+        "item_quantity": 1.0,
+        "item_calc_price": 80.0
+      },
+      {
+        "item_name": "Chicken Nuggets",
+        "item_quantity": 1.0,
+        "item_calc_price": 55.0
+      }
+    ],
+    "fullName": "burak",
+    "phone": "23424",
+    "address": "dgdg",
+    "city": "dgdg",
+    "totalAmount": "135",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "cardType": "mastercard",
+    "cardHolder": "gdgdg",
+    "cardNumber": "1111111111111111",
+    "expiryDate": "2028-01-01",
+    "cvv": "111"
+  },
+  {
+    "orderId": "06051",
+    "items": [
+      {
+        "item_name": "Adana Kebap Menu",
+        "item_quantity": 1.0,
+        "item_calc_price": 95.0
+      }
+    ],
+    "fullName": "burak",
+    "phone": "23424",
+    "address": "dgdgdg",
+    "city": "dgdgd",
+    "totalAmount": "95",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "cardType": "mastercard",
+    "cardHolder": "gdgdg",
+    "cardNumber": "1111111111111111",
+    "expiryDate": "2028-01-01",
+    "cvv": "121"
+  },
+  {
+    "orderId": "17609",
+    "items": [
+      {
+        "item_name": "Margarita Pizza",
+        "item_quantity": 1.0,
+        "item_calc_price": 65.0
+      }
+    ],
+    "fullName": "burak",
+    "phone": "23424",
+    "address": "dgdfgd",
+    "city": "dgdg",
+    "totalAmount": "65",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "restaurant": "Dominos",
+    "cardType": "mastercard",
+    "cardHolder": "skhfkdk",
+    "cardNumber": "1212121212121212",
+    "expiryDate": "2027-01-01",
+    "cvv": "121"
+  },
+  {
+    "orderId": "43830",
+    "items": [
+      {
+        "item_name": "Tavuk Durum Menu",
+        "item_quantity": 1.0,
+        "item_calc_price": 75.0
+      }
+    ],
+    "fullName": "ffs",
+    "phone": "3535",
+    "address": "sgs",
+    "city": "sfşlkf",
+    "totalAmount": "75",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "restaurant": "Tavuk Dünyası",
+    "cardType": "mastercard",
+    "cardHolder": "ggdgdg",
+    "cardNumber": "1111111111111111",
+    "expiryDate": "2028-01-01",
+    "cvv": "122",
+    "orderShippedDate": "2026-05-31 02:11:11"
+  },
+  {
+    "orderId": "62889",
+    "items": [
+      {
+        "item_name": "Kanat Barbeku",
+        "item_quantity": 1.0,
+        "item_calc_price": 65.0
+      }
+    ],
+    "fullName": "asa",
+    "phone": "3535",
+    "address": "sfsf",
+    "city": "sff",
+    "totalAmount": "65",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "restaurant": "Kanatçım",
+    "cardType": "mastercard",
+    "cardHolder": "gdgdg",
+    "cardNumber": "1111111111111111",
+    "expiryDate": "2028-01-01",
+    "cvv": "123",
+    "orderShippedDate": "2026-05-31 02:21:15"
+  },
+  {
+    "orderId": "29729",
+    "items": [
+      {
+        "item_name": "Pepperoni Pizza",
+        "item_quantity": 1.0,
+        "item_calc_price": 70.0
+      }
+    ],
+    "fullName": "asa",
+    "phone": "23424",
+    "address": "dgdgdg",
+    "city": "dgdgd",
+    "totalAmount": "70",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "restaurant": "Pizza Lazza",
+    "cardType": "mastercard",
+    "cardHolder": "ggdgdg",
+    "cardNumber": "1111111111111111",
+    "expiryDate": "2028-01-01",
+    "cvv": "121",
+    "orderShippedDate": "2026-05-31 02:24:50"
+  },
+  {
+    "orderId": "07339",
+    "items": [
+      {
+        "item_name": "Döner Kebap Menu",
+        "item_quantity": 1.0,
+        "item_calc_price": 85.0
+      },
+      {
+        "item_name": "İskender Kebap",
+        "item_quantity": 1.0,
+        "item_calc_price": 95.0
+      }
+    ],
+    "fullName": "dfgfdg",
+    "phone": "2243232424",
+    "address": "fsfdskfj",
+    "city": "dggd",
+    "totalAmount": "180",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "restaurant": "Dönerci Celal Usta",
+    "cardType": "mastercard",
+    "cardHolder": "skhfkdk",
+    "cardNumber": "1222222222222222",
+    "expiryDate": "2029-01-01",
+    "cvv": "122",
+    "orderShippedDate": "2026-05-31 02:38:31"
+  },
+  {
+    "orderId": "29179",
+    "items": [
+      {
+        "item_name": "Whopper Menu",
+        "item_quantity": 1.0,
+        "item_calc_price": 95.0
+      }
+    ],
+    "fullName": "Burak Eyce",
+    "phone": "2432424424",
+    "address": "doğancılar",
+    "city": "üsküdar",
+    "totalAmount": "95",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "restaurant": "Burger King",
+    "cardType": "mastercard",
+    "cardHolder": "sdff",
+    "cardNumber": "1111111111111111",
+    "expiryDate": "2028-01-01",
+    "cvv": "242",
+    "orderShippedDate": "2026-05-31 02:41:09"
+  },
+  {
+    "orderId": "73866",
+    "items": [
+      {
+        "item_name": "Pepperoni Pizza",
+        "item_quantity": 1.0,
+        "item_calc_price": 70.0
+      }
+    ],
+    "fullName": "burak",
+    "phone": "2324242424",
+    "address": "sfsfs",
+    "city": "sfsf",
+    "totalAmount": "70",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "restaurant": "Pizza Lazza",
+    "cardType": "visa",
+    "cardHolder": "gdgdg",
+    "cardNumber": "1232323232323232",
+    "expiryDate": "2029-01-01",
+    "cvv": "222",
+    "orderShippedDate": "2026-05-31 02:42:44"
+  },
+  {
+    "orderId": "95006",
+    "items": [
+      {
+        "item_name": "Margarita Pizza",
+        "item_quantity": 1.0,
+        "item_calc_price": 65.0
+      },
+      {
+        "item_name": "Karisik Pizza",
+        "item_quantity": 1.0,
+        "item_calc_price": 85.0
+      }
+    ],
+    "fullName": "deneme ad",
+    "phone": "4353242424",
+    "address": "beşiktaş",
+    "city": "istanbul",
+    "totalAmount": "150",
+    "paymentType": "kredi",
+    "orderStatus": "Siparişiniz Kargoya Verildi",
+    "restaurant": "Dominos",
+    "cardType": "mastercard",
+    "cardHolder": "kart sahibi adı",
+    "cardNumber": "1213214235343242",
+    "expiryDate": "2030-01-01",
+    "cvv": "123",
+    "orderShippedDate": "2026-05-31 03:11:54"
+  }
+]

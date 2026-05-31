@@ -1,0 +1,277 @@
+<!--  --><!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ödeme Bilgileri</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>YemekSiparişi</h1>
+        <p>Ödeme Bilgileri</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h2>Ödeme Bilgileri</h2>
+        </div>
+      </section>
+
+      <section class="info-section" style="padding: 24px; background: var(--surface); border-radius: 28px; box-shadow: var(--shadow); margin: 0 24px;">
+        <form id="paymentForm">
+          <div class="filter-card" style="margin-bottom: 16px;">
+            <label for="totalAmountDisplay">Ödenecek Toplam Tutar:</label>
+            <input type="text" id="totalAmountDisplay" name="totalAmountDisplay" readonly style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem; background: #fafafa;">
+          </div>
+          <div class="filter-card" style="margin-bottom: 16px;">
+            <label for="paymentType">Ödeme Tipi:</label>
+            <select id="paymentType" name="paymentType" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem;">
+              <option value="">Seçiniz</option>
+              <option value="kredi">Kredi Kartı</option>
+              <option value="nakit">Nakit-Kapıda</option>
+            </select>
+          </div>
+          <!-- Credit card details container -->
+          <div id="creditCardDetails" style="display: none; margin-top: 16px;">
+            <div class="filter-card" style="margin-bottom: 16px;">
+              <label for="cardType">Kart Tipi:</label>
+              <select id="cardType" name="cardType" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem;">
+                <option value="">Seçiniz</option>
+                <option value="mastercard">MasterCard</option>
+                <option value="visa">VisaCard</option>
+              </select>
+            </div>
+            <div class="filter-card" style="margin-bottom: 16px;">
+              <label for="cardHolder">Kart Sahibi:</label>
+              <input type="text" id="cardHolder" name="cardHolder" maxlength="100" pattern="[^0-9]*" title="Sadece harf ve boşluk karakterleri kullanın" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem;">
+            </div>
+            <div class="filter-card" style="margin-bottom: 16px;">
+              <label for="cardNumber">Kart Numarası:</label>
+              <input type="text" id="cardNumber" name="cardNumber" maxlength="19" placeholder="0000 0000 0000 0000" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem;">
+            </div>
+            <div class="filter-card" style="margin-bottom: 16px;">
+              <label for="expiryDate">Son Kullanma Tarihi:</label>
+              <input type="date" id="expiryDate" name="expiryDate" min="" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem;">
+            </div>
+            <div class="filter-card" style="margin-bottom: 16px;">
+              <label for="cvv">CVV Numarası:</label>
+              <input type="text" id="cvv" name="cvv" maxlength="3" pattern="[0-9]*" title="Sadece 3 rakam giriniz" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 16px; font-size: 1rem;">
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 24px;">
+            <button type="submit" class="btn btn-primary">Siparişi Oluştur</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+     <footer>
+       <p>BAU Projesi</p>
+     </footer>
+   </div>
+   <!-- Error Modal -->
+   <div id="errorModal" class="modal">
+     <div class="modal-content">
+       <p id="errorMessage"></p>
+       <button id="errorCloseBtn">Tamam</button>
+     </div>
+   </div>
+   <style>
+     .modal {
+       display: none;
+       position: fixed;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 100%;
+       background: rgba(0,0,0,0.5);
+       align-items: center;
+       justify-content: center;
+       z-index: 1000;
+     }
+     .modal-content {
+       background: var(--surface);
+       padding: 24px;
+       border-radius: 28px;
+       text-align: center;
+       width: 90%;
+       max-width: 360px;
+       box-shadow: var(--shadow);
+     }
+     .modal-content p,
+     .modal-content div {
+       margin: 0 0 16px;
+       font-size: 1rem;
+       color: var(--text);
+     }
+    .modal-content button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+<script>
+     document.addEventListener('DOMContentLoaded', function() {
+       var totalAmountDisplay = document.getElementById('totalAmountDisplay');
+       var storedTotal = localStorage.getItem('orderTotal');
+       if (storedTotal) {
+         totalAmountDisplay.value = storedTotal;
+       } else {
+         totalAmountDisplay.value = "0 ₺";
+       }
+
+       // Get URL parameters from communication_info.html
+       var urlParams = new URLSearchParams(window.location.search);
+       var currentUrlParams = {
+         fullName: urlParams.get('fullName') || '',
+         phone: urlParams.get('phone') || '',
+         address: urlParams.get('address') || '',
+         city: urlParams.get('city') || ''
+       };
+
+       var paymentTypeSelect = document.getElementById('paymentType');
+       var creditCardDetails = document.getElementById('creditCardDetails');
+       var expiryDateInput = document.getElementById('expiryDate');
+       var cardNumberInput = document.getElementById('cardNumber');
+
+       var today = new Date().toISOString().split('T')[0];
+       expiryDateInput.min = today;
+
+       paymentTypeSelect.addEventListener('change', function() {
+         if (this.value === 'kredi') {
+           creditCardDetails.style.display = 'block';
+         } else {
+           creditCardDetails.style.display = 'none';
+         }
+       });
+
+       cardNumberInput.addEventListener('input', function(e) {
+         var value = e.target.value.replace(/\s/g, '');
+         if (value.length > 0) {
+           value = value.match(new RegExp('.{1,4}', 'g')).join(' ');
+         }
+         e.target.value = value;
+       });
+
+       var modal = document.getElementById('errorModal');
+       var modalMessage = document.getElementById('errorMessage');
+       var closeBtn = document.getElementById('errorCloseBtn');
+
+       function generateTrackingCode() {
+         var chars = '0123456789';
+         var code = '';
+         for (var i = 0; i < 5; i++) {
+           code += chars.charAt(Math.floor(Math.random() * chars.length));
+         }
+         return code;
+       }
+
+       function showModal(message, callback) {
+         modalMessage.innerHTML = message;
+         modal._callback = callback;
+         modal.style.display = 'flex';
+       }
+
+       function hideModal() {
+         var callback = modal._callback;
+         modal.style.display = 'none';
+         modal._callback = null;
+         if (callback) {
+           callback();
+         }
+       }
+
+closeBtn.addEventListener('click', hideModal);
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) hideModal();
+        });
+
+        var form = document.getElementById('paymentForm');
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var paymentType = paymentTypeSelect.value;
+          if (!paymentType) {
+            showModal('Lütfen Ödeme Tipini Seçiniz.', null);
+            return;
+          }
+          if (paymentType === 'kredi') {
+            var cardType = document.getElementById('cardType').value;
+            var cardHolder = document.getElementById('cardHolder').value.trim();
+            var cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            var expiryDate = document.getElementById('expiryDate').value;
+            var cvv = document.getElementById('cvv').value;
+            if (!cardType || !cardHolder || !cardNumber || !expiryDate || !cvv) {
+              showModal('Lütfen tüm kredi kartı bilgilerini doldurunuz.', null);
+              return;
+            }
+            if (cardNumber.length !== 16 || !/^\d+$/.test(cardNumber)) {
+              showModal('Geçerli bir kart numarası giriniz.', null);
+              return;
+            }
+            if (cvv.length !== 3 || !/^\d+$/.test(cvv)) {
+              showModal('Geçerli bir CVV giriniz.', null);
+              return;
+            }
+          }
+          var trackingCode = generateTrackingCode();
+          
+          // Get stored order items
+          var orderItems = JSON.parse(localStorage.getItem('orderItems') || '[]');
+          var itemsArray = orderItems.map(function(item) {
+            return {
+              item_name: item.name,
+              item_quantity: item.quantity,
+              item_calc_price: item.price * item.quantity
+            };
+          });
+          
+          var orderData = {
+            orderId: trackingCode,
+            items: itemsArray,
+            fullName: currentUrlParams.fullName,
+            phone: currentUrlParams.phone,
+            address: currentUrlParams.address,
+            city: currentUrlParams.city,
+            totalAmount: storedTotal.replace(' ₺', '') || '0',
+            paymentType: paymentType,
+            orderStatus: "Siparişiniz Hazırlanıyor",
+            restaurant: localStorage.getItem('selectedRestaurant') || ''
+          };
+          
+          // Add card details only if credit card payment
+          if (paymentType === 'kredi') {
+            orderData.cardType = document.getElementById('cardType').value;
+            orderData.cardHolder = document.getElementById('cardHolder').value.trim();
+            orderData.cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            orderData.expiryDate = document.getElementById('expiryDate').value;
+            orderData.cvv = document.getElementById('cvv').value;
+          }
+          
+          showModal('<div>Siparişiniz Oluşmuştur</div><div style="margin-top: 8px; margin-bottom: 0;">Takip Kodu: <strong>' + trackingCode + '</strong></div>', function() {
+            // Save order to order.json
+            fetch('/api/order', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(orderData)
+            }).then(function() {
+              localStorage.removeItem('orderTotal');
+              localStorage.removeItem('orderItems');
+              window.location.href = 'index.html';
+            });
+          });
+        });
+      });
+    </script>
+</body>
+</html>

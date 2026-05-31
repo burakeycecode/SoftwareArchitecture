@@ -1,0 +1,34 @@
+@startuml usecase-diagram
+title Yemek Sipariş Sistemi - Use Case Diagram
+
+actor "Müşteri\n(Customer)" as Customer
+
+rectangle "Yemek Sipariş Sistemi" {
+  usecase "Menüyü Görüntüleme" as UC1
+  usecase "Restoran Ara" as UC2
+  usecase "Kategoriye Göre Menü Filtrele" as UC3
+  usecase "Yeni Sipariş Oluştur" as UC4
+  usecase "Siparişleri Listele" as UC5
+  usecase "Sipariş Teslim Et" as UC6
+}
+
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC5
+Customer --> UC6
+
+UC1 .> UC3 : <<extend>>
+UC2 .> UC3 : <<include>>
+
+note right of UC4
+  Girdi: restaurant, item, quantity,
+        customerName, customerPhone, address
+end note
+
+note right of UC6
+  Girdi: orderId
+  Çıktı: orderStatus = "Kargoya Verildi"
+end note
+@enduml

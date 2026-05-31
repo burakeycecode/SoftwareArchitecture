@@ -1,0 +1,240 @@
+{
+  "Dominos": {
+    "category": "pizza",
+    "items": [
+      {
+        "id": 1,
+        "name": "Margarita Pizza",
+        "description": "Klasik peynir ve domates soslu pizza",
+        "price": 65
+      },
+      {
+        "id": 2,
+        "name": "Karisik Pizza",
+        "description": "Salam, mantar, biber ve zeytinli pizza",
+        "price": 85
+      }
+    ]
+  },
+  "Pizza Lazza": {
+    "category": "pizza",
+    "items": [
+      {
+        "id": 3,
+        "name": "Pepperoni Pizza",
+        "description": "Pepperoni ve extra peynirli pizza",
+        "price": 70
+      },
+      {
+        "id": 4,
+        "name": "Vejetaryen Pizza",
+        "description": "Mantar, zeytin, biber ve domatesli pizza",
+        "price": 68
+      }
+    ]
+  },
+  "Sbarro": {
+    "category": "pizza",
+    "items": [
+      {
+        "id": 17,
+        "name": "Sbarro Spaghetti",
+        "description": "Klasik kirmizi soslu spagetti",
+        "price": 55
+      },
+      {
+        "id": 18,
+        "name": "Sbarro Lazanya",
+        "description": "Peynirli ve etli lasagna",
+        "price": 65
+      }
+    ]
+  },
+  "Burger King": {
+    "category": "hamburger",
+    "items": [
+      {
+        "id": 5,
+        "name": "Whopper Menu",
+        "description": "Whopper burger, patates kizartmasi ve içecek",
+        "price": 95
+      },
+      {
+        "id": 6,
+        "name": "Big Mac Menu",
+        "description": "Big Mac burger, patates kizartmasi ve içecek",
+        "price": 90
+      }
+    ]
+  },
+  "McDonald's": {
+    "category": "hamburger",
+    "items": [
+      {
+        "id": 19,
+        "name": "Big Mac Menu",
+        "description": "Big Mac burger, patates kizartmasi ve içecek",
+        "price": 90
+      },
+      {
+        "id": 20,
+        "name": "Cheeseburger Menu",
+        "description": "Cheeseburger, patates kizartmasi ve içecek",
+        "price": 85
+      }
+    ]
+  },
+  "Kebap Diyarı": {
+    "category": "kebap",
+    "items": [
+      {
+        "id": 7,
+        "name": "Adana Kebap Menu",
+        "description": "Adana kebap, lavas, salata ve ayran",
+        "price": 95
+      },
+      {
+        "id": 8,
+        "name": "Urfa Kebap Menu",
+        "description": "Urfa kebap, lavas, roka ve limon",
+        "price": 90
+      }
+    ]
+  },
+  "Dönerci Celal Usta": {
+    "category": "kebap",
+    "items": [
+      {
+        "id": 11,
+        "name": "Döner Kebap Menu",
+        "description": "Döner kebap, lavas, salata ve ayran",
+        "price": 85
+      },
+      {
+        "id": 12,
+        "name": "İskender Kebap",
+        "description": "İskender kebap, yoğurt ve domates soslu",
+        "price": 95
+      }
+    ]
+  },
+  "Kebapçım": {
+    "category": "kebap",
+    "items": [
+      {
+        "id": 13,
+        "name": "Kebapcim Special",
+        "description": "Karisik kebap plaat, lavas ve salata",
+        "price": 100
+      },
+      {
+        "id": 14,
+        "name": "Tavuk Sis Kebap",
+        "description": "Tavuk sis, pirinc ve salata",
+        "price": 85
+      }
+    ]
+  },
+  "Tavuk Dünyası": {
+    "category": "tavuk",
+    "items": [
+      {
+        "id": 21,
+        "name": "Tavuk Durum Menu",
+        "description": "Tavuk durum, salata ve ayran",
+        "price": 75
+      },
+      {
+        "id": 22,
+        "name": "Tavuklu Pilav",
+        "description": "Tavuklu pirinc ve salata",
+        "price": 70
+      }
+    ]
+  },
+  "Kanatçım": {
+    "category": "tavuk",
+    "items": [
+      {
+        "id": 15,
+        "name": "Kanat Barbeku",
+        "description": "Kanat barbekü soslu ve patates kizartmasi ile",
+        "price": 65
+      },
+      {
+        "id": 16,
+        "name": "Kanat Buffalo",
+        "description": "Kanat Buffalo soslu ve ranch ile",
+        "price": 68
+      }
+    ]
+  },
+  "Popeyees": {
+    "category": "tavuk",
+    "items": [
+      {
+        "id": 23,
+        "name": "Spicy Chicken Sandwich",
+        "description": "Acili tavuklu sandvic, marul ve mayonez",
+        "price": 80
+      },
+      {
+        "id": 24,
+        "name": "Chicken Nuggets",
+        "description": "6'li tavuk nugget ve sos",
+        "price": 55
+      }
+    ]
+  },
+  "Vejetaryen Mutfağı": {
+    "category": "sebze",
+    "items": [
+      {
+        "id": 25,
+        "name": "Falafel Dürüm",
+        "description": "Falafel, humus, salata ve durum ekmegi",
+        "price": 55
+      },
+      {
+        "id": 26,
+        "name": "Vejetaryen Burger",
+        "description": "Sebzeli burger, salata ve soslu",
+        "price": 60
+      }
+    ]
+  },
+  "Yeşil Tabak": {
+    "category": "sebze",
+    "items": [
+      {
+        "id": 27,
+        "name": "Yesil Salata",
+        "description": "Mevsim salata, peynir ve zeytin",
+        "price": 45
+      },
+      {
+        "id": 28,
+        "name": "Enginar Yemegi",
+        "description": "Enginar, zeytin ve salata",
+        "price": 50
+      }
+    ]
+  },
+  "Salata Duragi": {
+    "category": "sebze",
+    "items": [
+      {
+        "id": 29,
+        "name": "Çoban Salata",
+        "description": "Domates, salatalik, biber ve sogan",
+        "price": 35
+      },
+      {
+        "id": 30,
+        "name": "Meyhane Salata",
+        "description": "Marul, roka, ceviz ve peynir",
+        "price": 40
+      }
+    ]
+  }
+}

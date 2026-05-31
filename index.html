@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yemek Siparisi Web Uygulamasi</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+<header class="topbar">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h1>Yemek Siparişi</h1>
+        </div>
+        <div>
+          <button onclick="window.location.href='orderTrack.html'" class="btn btn-secondary" style="display: none;">Sipariş Takip</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Yemek Siparişine Hoşgeldiniz</h1>
+          <p>Yemekleri sepetinize ekleyin, kolayca sipariş verin.</p>
+        </div>
+      </section>
+
+      <section class="filters">
+        <div class="filter-card">
+          <label for="categorySelect">Yemek Türü</label>
+          <select id="categorySelect">
+            <option value="">Tüm yemekler</option>
+            <option value="pizza">Pizza</option>
+            <option value="hamburger">Hamburger</option>
+            <option value="kebap">Kebap</option>
+            <option value="tavuk">Tavuk</option>
+            <option value="sebze">Sebze</option>
+          </select>
+        </div>
+        <div class="filter-card">
+          <label for="restaurantSelect">Restoran</label>
+          <select id="restaurantSelect">
+            <option value="">Tüm restoranlar</option>
+          </select>
+        </div>
+      </section>
+
+      <aside class="order-panel" id="orderPanel">
+       <div class="panel-header">
+         <h3>Sepet</h3>
+       </div>
+        <div id="basketItems" class="basket-items"></div>
+        <div class="basket-footer">
+          <div>
+            <span>Toplam:</span>
+            <strong id="totalAmount">0 ₺</strong>
+          </div>
+          <button class="btn btn-primary" id="placeOrder">Sipariş Ver</button>
+        </div>
+      </aside>
+
+      <section class="menu-section">
+        <h3>Menü</h3>
+        <div class="menu-grid" id="menuList"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>BAU Projesi</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
